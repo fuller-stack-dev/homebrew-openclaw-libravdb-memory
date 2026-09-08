@@ -1,26 +1,26 @@
 class Libravdbd < Formula
   desc "Local LibraVDB daemon for the OpenClaw memory plugin"
   homepage "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory"
-  version "1.9.37-beta.1"
+  version "1.9.37-beta.2"
   license "Proprietary"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v#{version}/libravdbd-darwin-arm64"
-      sha256 "beeb9ced43deed222445975de44f2aa8abce50f8ae8b2eda4bdc80c3358247e7"
+      sha256 "f5586b36d106a9da81e5cb89c7381c147891f6163ec0219851bc836742daea3e"
     else
       url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v#{version}/libravdbd-darwin-amd64"
-      sha256 "8fa3b01f9d81589d550be6aa5a2f1eb9aeee18946653dd830102b36e5f75cf57"
+      sha256 "f946d89a0a016c493dc8eb864e6424bb3abc33725e7840b2822639eb3749baa3"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v#{version}/libravdbd-linux-arm64"
-      sha256 "4ad55e5abb22dca663885b7930732dfe9a3c311bbec77cdfd0dbb20fb7450e6a"
+      sha256 "fc5dc08f96dd5bbf5efb3bbcc36922687b7f53567f69f8cc1b9145825f0dc8cc"
     else
       url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v#{version}/libravdbd-linux-amd64"
-      sha256 "f3886ad9f7fe06efc8162ff58179641b2281f893ad814c36ba6a1f8a6ab4186a"
+      sha256 "fc54d484b6a58fa740683f923d3b0f6cc1fc072ab2b62bd9d234ae07240de9b5"
     end
   end
 
@@ -105,8 +105,8 @@ class Libravdbd < Formula
 
 
   resource "provision" do
-    url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v1.9.37-beta.1/provision.sh"
-    sha256 "297b24e979de3fc70cda1dbdf3c47403c0ac178a7d1d1f402e8debb978b9d758"
+    url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v1.9.37-beta.2/provision.sh"
+    sha256 "ef33815ed9f072a9a054f1126e48853fee7f93e2d77b448f358aa940e94068e9"
   end
 
   resource "cognitive-scanner-model" do
@@ -196,9 +196,9 @@ class Libravdbd < Formula
 
   def caveats
     <<~EOS
-      The daemon defaults to the ONNX embedding backend. A faster native GGUF /
-      llama.cpp backend is also available. A GGUF model and libllama are
-      provisioned alongside the ONNX assets during `brew install`.
+      The daemon defaults to the native GGUF / llama.cpp embedding backend.
+      A GGUF model and libllama are provisioned alongside compatibility ONNX
+      assets during `brew install`.
 
       To enable the GGUF backend, set the environment variable:
 
@@ -248,6 +248,7 @@ class Libravdbd < Formula
     llama_lib_ext = OS.mac? ? "dylib" : "so"
     environment_variables LIBRAVDB_GRPC_ENDPOINT: "unix:#{var}/libravdbd/run/libravdb.sock",
                           LIBRAVDB_DB_PATH: "#{var}/libravdbd/data.libravdb",
+                          LIBRAVDB_EMBEDDING_BACKEND: "gguf",
                           LIBRAVDB_ONNX_RUNTIME: (OS.mac? ? "#{opt_prefix}/models/onnxruntime/lib/libonnxruntime.dylib" : "#{opt_prefix}/models/onnxruntime/lib/libonnxruntime.so"),
                           LIBRAVDB_LLAMA_LIB: "#{opt_prefix}/models/llama/llama-#{target_platform}/lib/libllama.#{llama_lib_ext}"
     keep_alive true
