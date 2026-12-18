@@ -1,26 +1,26 @@
 class Libravdbd < Formula
   desc "Local LibraVDB daemon for the OpenClaw memory plugin"
   homepage "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory"
-  version "1.9.37-beta.4"
+  version "1.9.37-beta.6"
   license "Proprietary"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v#{version}/libravdbd-darwin-arm64"
-      sha256 "b0f2c409ec27485ff30bc40e6db8c9851117097d44db287214f40870aeb2440b"
+      sha256 "cea48f1f6499604c6441daa1493c1f9fe51d90123322cdeebbeb163fd097bd74"
     else
       url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v#{version}/libravdbd-darwin-amd64"
-      sha256 "0d890da990b479e4e7bcbc1318af278351ba262a4d5bad52b1df617083b356ec"
+      sha256 "e53d6d9c8969adf4ae86a9cb1bfd9aa972737cb84aa6caee5d3e56bac0a1aa49"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v#{version}/libravdbd-linux-arm64"
-      sha256 "90c7fbb95d8f372a8afc6ae6a49465055521c6e86d193823eb7c33cf5237b03a"
+      sha256 "55955a4b9c515652fa14735554d7481ad34426d9bf73831bfbecf2031dfa7ff3"
     else
       url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v#{version}/libravdbd-linux-amd64"
-      sha256 "dd06f6a988824967835e03b4fd8005b0e16f577a15b8e9bc7462f4e6bbcabf7c"
+      sha256 "99f385ae79264e5e302577af78860de5c3ba4b00caeef25031de2211e1fd24c7"
     end
   end
 
@@ -105,7 +105,7 @@ class Libravdbd < Formula
 
 
   resource "provision" do
-    url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v1.9.37-beta.4/provision.sh"
+    url "https://github.com/xDarkicex/homebrew-openclaw-libravdb-memory/releases/download/v1.9.37-beta.6/provision.sh"
     sha256 "ef33815ed9f072a9a054f1126e48853fee7f93e2d77b448f358aa940e94068e9"
   end
 
